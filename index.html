@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fashion Startup Lab | 時尚產業創新創業平台</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <style>
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+        h1, h2, h3, .serif-font {
+            font-family: 'Playfair Display', serif;
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in { animation: fadeIn 0.8s ease-out forwards; }
+        .group:hover .group-hover\:scale-105 { transform: scale(1.05); }
+        #mobile-menu { transition: transform 0.3s ease-in-out; }
+    </style>
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class', // Enable class-based dark mode
+            theme: {
+                extend: {
+                    colors: {
+                        fashion: {
+                            black: '#1a1a1a',
+                            gold: '#c5a065',
+                            light: '#f8f8f8',
+                            gray: '#888888',
+                            darkbg: '#121212', // Dark mode background
+                            darkcard: '#1e1e1e' // Dark mode card
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-white text-fashion-black antialiased dark:bg-fashion-darkbg dark:text-gray-100">
+
+    <!-- Header (Sticky) -->
+    <header class="fixed w-full z-50 bg-white/95 dark:bg-fashion-darkbg/95 backdrop-blur-sm border-b border-gray-100 dark:border-gray-800 transition-all duration-300" id="header">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-gray-800 dark:text-gray-200 hover:text-fashion-gold focus:outline-none">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center justify-center w-full md:w-auto md:justify-start">
+                    <a href="#" class="text-2xl font-bold tracking-widest serif-font dark:text-white">
+                        FASHION<span class="text-fashion-gold">.</span>LAB
+                    </a>
+                </div>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex space-x-8 text-sm font-medium tracking-wide">
+                    <a href="#courses" class="text-gray-600 dark:text-gray-300 hover:text-fashion-gold dark:hover:text-fashion-gold transition-colors" data-i18n="nav.courses">創新課程</a>
+                    <a href="#mentors" class="text-gray-600 dark:text-gray-300 hover:text-fashion-gold dark:hover:text-fashion-gold transition-colors" data-i18n="nav.mentors">業師陣容</a>
+                    <a href="#resources" class="text-gray-600 dark:text-gray-300 hover:text-fashion-gold dark:hover:text-fashion-gold transition-colors" data-i18n="nav.resources">創業資源</a>
+                    <a href="#interactive" class="text-fashion-gold font-bold" data-i18n="nav.quiz">創業屬性測驗</a>
+                    <a href="#about" class="text-gray-600 dark:text-gray-300 hover:text-fashion-gold dark:hover:text-fashion-gold transition-colors" data-i18n="nav.about">關於計畫</a>
+                </nav>
+
+                <!-- Right Side: Lang/Theme/Icons -->
+                <div class="hidden md:flex items-center space-x-4">
+                    <!-- Language Toggle -->
+                    <button id="lang-toggle" onclick="toggleLanguage()" class="text-xs font-bold border border-gray-300 dark:border-gray-600 px-2 py-1 rounded hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">
+                        EN
+                    </button>
+                    <!-- Theme Toggle -->
+                    <button id="theme-toggle" onclick="toggleTheme()" class="text-gray-500 dark:text-gray-300 hover:text-black dark:hover:text-white transition-colors">
+                        <i data-lucide="moon" class="w-5 h-5 hidden dark:block"></i>
+                        <i data-lucide="sun" class="w-5 h-5 block dark:hidden"></i>
+                    </button>
+                    <div class="h-4 w-px bg-gray-300 dark:bg-gray-700 mx-2"></div>
+                    <button class="text-gray-500 dark:text-gray-300 hover:text-black dark:hover:text-white"><i data-lucide="search" class="w-5 h-5"></i></button>
+                    <button class="text-gray-500 dark:text-gray-300 hover:text-black dark:hover:text-white"><i data-lucide="user" class="w-5 h-5"></i></button>
+                </div>
+                
+                <!-- Mobile Right Icons -->
+                <div class="md:hidden flex items-center space-x-3">
+                     <button onclick="toggleTheme()" class="text-gray-800 dark:text-gray-200">
+                        <i data-lucide="moon" class="w-5 h-5 hidden dark:block"></i>
+                        <i data-lucide="sun" class="w-5 h-5 block dark:hidden"></i>
+                    </button>
+                    <button onclick="toggleLanguage()" id="mobile-lang-toggle" class="text-xs font-bold border border-gray-300 dark:border-gray-600 px-2 py-1 rounded text-gray-800 dark:text-gray-200">EN</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Menu -->
+        <div id="mobile-menu" class="fixed inset-y-0 left-0 w-64 bg-white dark:bg-fashion-darkcard shadow-2xl transform -translate-x-full z-50 flex flex-col pt-20 px-6 space-y-6 md:hidden text-fashion-black dark:text-white">
+            <button id="close-menu-btn" class="absolute top-6 right-6 text-gray-500 dark:text-gray-400 hover:text-black dark:hover:text-white">
+                <i data-lucide="x" class="w-6 h-6"></i>
+            </button>
+            <a href="#courses" class="text-lg font-medium border-b border-gray-100 dark:border-gray-700 pb-2 mobile-link" data-i18n="nav.courses">創新課程</a>
+            <a href="#mentors" class="text-lg font-medium border-b border-gray-100 dark:border-gray-700 pb-2 mobile-link" data-i18n="nav.mentors">業師陣容</a>
+            <a href="#resources" class="text-lg font-medium border-b border-gray-100 dark:border-gray-700 pb-2 mobile-link" data-i18n="nav.resources">創業資源</a>
+            <a href="#interactive" class="text-lg font-medium text-fashion-gold border-b border-gray-100 dark:border-gray-700 pb-2 mobile-link" data-i18n="nav.quiz">創業屬性測驗</a>
+            <a href="#about" class="text-lg font-medium border-b border-gray-100 dark:border-gray-700 pb-2 mobile-link" data-i18n="nav.about">關於計畫</a>
+            <div class="pt-4 text-sm text-gray-500 dark:text-gray-400">
+                <p data-i18n="nav.login">登入 / 註冊</p>
+            </div>
+        </div>
+        <!-- Overlay -->
+        <div id="menu-overlay" class="fixed inset-0 bg-black/50 z-40 hidden md:hidden glass"></div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative h-[85vh] w-full overflow-hidden flex items-center justify-center bg-gray-100 dark:bg-gray-900">
+        <!-- Background Image -->
+        <div class="absolute inset-0 z-0">
+             <img src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?q=80&w=2074&auto=format&fit=crop" alt="Fashion Design Studio" class="w-full h-full object-cover opacity-90 dark:opacity-60 transition-opacity">
+             <div class="absolute inset-0 bg-black/30 dark:bg-black/60"></div>
+        </div>
+
+        <div class="relative z-10 text-center px-4 max-w-4xl mx-auto text-white animate-fade-in">
+            <span class="block text-sm md:text-base tracking-[0.3em] mb-4 uppercase text-fashion-gold">Future of Fashion Business</span>
+            <h1 class="text-4xl md:text-6xl lg:text-7xl font-bold mb-6 leading-tight serif-font" data-i18n="hero.title">
+                駱駱教授重塑時尚產業的<br>商業DNA
+            </h1>
+            <p class="text-lg md:text-xl font-light mb-10 max-w-2xl mx-auto text-gray-200" data-i18n="hero.subtitle">
+                結合設計美學與商業邏輯，為你的時尚品牌注入創新科技與永續思維。
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="#interactive" class="px-8 py-3 bg-white text-fashion-black font-medium hover:bg-fashion-gold hover:text-white transition-all duration-300 dark:bg-fashion-gold dark:text-white dark:hover:bg-white dark:hover:text-fashion-black" data-i18n="hero.cta_start">
+                    開始探索
+                </a>
+                <a href="#courses" class="px-8 py-3 border border-white text-white font-medium hover:bg-white hover:text-fashion-black transition-all duration-300" data-i18n="hero.cta_courses">
+                    瀏覽課程
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Quiz -->
+    <section id="interactive" class="py-20 bg-fashion-light dark:bg-fashion-black transition-colors">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <!-- Left: Text Info -->
+                <div class="order-2 lg:order-1">
+                    <span class="text-fashion-gold tracking-widest text-sm font-bold uppercase mb-2 block">Interactive Lab</span>
+                    <h2 class="text-3xl md:text-4xl font-bold mb-6 serif-font dark:text-white" data-i18n="quiz.title">測驗你的「時尚創業屬性」</h2>
+                    <p class="text-gray-600 dark:text-gray-400 mb-8 leading-relaxed" data-i18n="quiz.desc">
+                        在快速變化的時尚產業中，你是傾向於前衛的設計師、數據驅動的經營者，還是永續發展的推動者？透過我們簡單的互動測驗，找到最適合你的學習路徑。
+                    </p>
+                    
+                    <!-- Quiz Container -->
+                    <div id="quiz-container" class="bg-white dark:bg-fashion-darkcard p-8 shadow-lg border-l-4 border-fashion-gold transition-colors">
+                        <!-- Step 1 -->
+                        <div id="quiz-step-1" class="quiz-step">
+                            <h3 class="text-xl font-bold mb-4 dark:text-white" data-i18n="quiz.q1">Q1: 你認為時尚品牌的未來關鍵在於？</h3>
+                            <div class="space-y-3">
+                                <button onclick="handleQuizAnswer('tech')" class="w-full text-left p-3 border border-gray-200 dark:border-gray-700 dark:text-gray-300 hover:border-fashion-gold hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors" data-i18n="quiz.a1">A. 虛擬時尚與 AI 技術應用</button>
+                                <button onclick="handleQuizAnswer('sustain')" class="w-full text-left p-3 border border-gray-200 dark:border-gray-700 dark:text-gray-300 hover:border-fashion-gold hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors" data-i18n="quiz.a2">B. 環保材質與循環經濟</button>
+                                <button onclick="handleQuizAnswer('brand')" class="w-full text-left p-3 border border-gray-200 dark:border-gray-700 dark:text-gray-300 hover:border-fashion-gold hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors" data-i18n="quiz.a3">C. 品牌故事與社群營銷</button>
+                            </div>
+                        </div>
+                        
+                        <!-- Result -->
+                        <div id="quiz-result" class="hidden">
+                            <div class="text-center">
+                                <div class="inline-flex items-center justify-center w-16 h-16 bg-fashion-gold rounded-full text-white mb-4">
+                                    <i data-lucide="sparkles" class="w-8 h-8"></i>
+                                </div>
+                                <h3 id="result-title" class="text-2xl font-bold mb-2 dark:text-white"></h3>
+                                <p id="result-desc" class="text-gray-600 dark:text-gray-300 mb-6"></p>
+                                <a href="#courses" class="inline-block text-fashion-gold font-bold border-b border-fashion-gold pb-1 hover:text-black dark:hover:text-white hover:border-black dark:hover:border-white transition-colors" data-i18n="quiz.check_courses">
+                                    查看推薦課程 &rarr;
+                                </a>
+                                <button onclick="resetQuiz()" class="block w-full mt-4 text-xs text-gray-400 underline" data-i18n="quiz.retry">重測</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Image -->
+                <div class="order-1 lg:order-2 relative h-96 lg:h-auto">
+                    <img src="https://images.unsplash.com/photo-1537832816519-689ad163238b?q=80&w=2059&auto=format&fit=crop" alt="Fashion Workshop" class="w-full h-full object-cover shadow-xl opacity-90 dark:opacity-80">
+                    <div class="absolute -bottom-6 -left-6 bg-white dark:bg-fashion-darkcard p-6 shadow-lg hidden md:block">
+                        <p class="serif-font text-4xl text-fashion-gold font-bold">85%</p>
+                        <p class="text-sm text-gray-500 dark:text-gray-400 uppercase tracking-wide mt-1" data-i18n="quiz.stat">學員創業成功率</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Course Categories -->
+    <section id="courses" class="py-20 bg-white dark:bg-fashion-darkbg transition-colors">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="text-gray-500 tracking-[0.2em] uppercase text-sm">Learning Modules</span>
+                <h2 class="text-3xl md:text-4xl font-bold mt-2 serif-font dark:text-white" data-i18n="courses.title">精選創新課程</h2>
+                <div class="flex justify-center mt-8 space-x-6 text-sm font-medium overflow-x-auto no-scrollbar pb-2">
+                    <button class="filter-btn active text-fashion-black dark:text-white border-b-2 border-black dark:border-white pb-1 transition-colors" data-filter="all" data-i18n="courses.filter_all">全部</button>
+                    <button class="filter-btn text-gray-400 hover:text-fashion-black dark:hover:text-white pb-1 transition-colors" data-filter="design" data-i18n="courses.filter_design">數位設計</button>
+                    <button class="filter-btn text-gray-400 hover:text-fashion-black dark:hover:text-white pb-1 transition-colors" data-filter="marketing" data-i18n="courses.filter_marketing">品牌行銷</button>
+                    <button class="filter-btn text-gray-400 hover:text-fashion-black dark:hover:text-white pb-1 transition-colors" data-filter="sustain" data-i18n="courses.filter_sustain">永續時尚</button>
+                </div>
+            </div>
+
+            <!-- Course Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8" id="course-grid">
+                <!-- Card 1 -->
+                <div class="group cursor-pointer course-card" data-category="design">
+                    <div class="relative overflow-hidden aspect-[3/4] mb-4 bg-gray-100 dark:bg-gray-800">
+                        <img src="https://images.unsplash.com/photo-1558522195-e1201b090344?q=80&w=2070&auto=format&fit=crop" alt="CLO3D" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                        <div class="absolute top-4 left-4 bg-black text-white text-xs px-2 py-1 uppercase tracking-wider" data-i18n="courses.hot">熱門</div>
+                        <div class="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                            <span class="bg-white text-black px-6 py-2 text-sm font-medium hover:bg-fashion-gold hover:text-white transition-colors" data-i18n="courses.view">查看詳情</span>
+                        </div>
+                    </div>
+                    <h3 class="text-lg font-bold mb-1 group-hover:text-fashion-gold transition-colors dark:text-gray-200" data-i18n="courses.c1_title">CLO3D 虛擬打版實戰</h3>
+                    <p class="text-gray-500 text-sm mb-2" data-i18n="courses.c1_desc">數位設計 • 6 週課程</p>
+                    <p class="font-serif italic text-fashion-black dark:text-fashion-gold">NT$ 8,500</p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="group cursor-pointer course-card" data-category="sustain">
+                    <div class="relative overflow-hidden aspect-[3/4] mb-4 bg-gray-100 dark:bg-gray-800">
+                        <img src="https://images.unsplash.com/photo-1520006403909-838d6b92c22e?q=80&w=2070&auto=format&fit=crop" alt="Sustainable Fabric" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                        <div class="absolute top-4 left-4 bg-green-700 text-white text-xs px-2 py-1 uppercase tracking-wider" data-i18n="courses.eco">永續</div>
+                         <div class="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                            <span class="bg-white text-black px-6 py-2 text-sm font-medium hover:bg-fashion-gold hover:text-white transition-colors" data-i18n="courses.view">查看詳情</span>
+                        </div>
+                    </div>
+                    <h3 class="text-lg font-bold mb-1 group-hover:text-fashion-gold transition-colors dark:text-gray-200" data-i18n="courses.c2_title">循環經濟與零廢棄剪裁</h3>
+                    <p class="text-gray-500 text-sm mb-2" data-i18n="courses.c2_desc">永續時尚 • 4 週課程</p>
+                    <p class="font-serif italic text-fashion-black dark:text-fashion-gold">NT$ 6,200</p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="group cursor-pointer course-card" data-category="marketing">
+                    <div class="relative overflow-hidden aspect-[3/4] mb-4 bg-gray-100 dark:bg-gray-800">
+                        <img src="https://images.unsplash.com/photo-1542038784424-48ed70418b5d?q=80&w=1974&auto=format&fit=crop" alt="Fashion Marketing" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                         <div class="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                            <span class="bg-white text-black px-6 py-2 text-sm font-medium hover:bg-fashion-gold hover:text-white transition-colors" data-i18n="courses.view">查看詳情</span>
+                        </div>
+                    </div>
+                    <h3 class="text-lg font-bold mb-1 group-hover:text-fashion-gold transition-colors dark:text-gray-200" data-i18n="courses.c3_title">時尚電商與數據分析</h3>
+                    <p class="text-gray-500 text-sm mb-2" data-i18n="courses.c3_desc">品牌行銷 • 8 週課程</p>
+                    <p class="font-serif italic text-fashion-black dark:text-fashion-gold">NT$ 12,000</p>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="group cursor-pointer course-card" data-category="design">
+                    <div class="relative overflow-hidden aspect-[3/4] mb-4 bg-gray-100 dark:bg-gray-800">
+                        <img src="https://images.unsplash.com/photo-1550614000-4b9519e02a48?q=80&w=2056&auto=format&fit=crop" alt="Textile Innovation" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                         <div class="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                            <span class="bg-white text-black px-6 py-2 text-sm font-medium hover:bg-fashion-gold hover:text-white transition-colors" data-i18n="courses.view">查看詳情</span>
+                        </div>
+                    </div>
+                    <h3 class="text-lg font-bold mb-1 group-hover:text-fashion-gold transition-colors dark:text-gray-200" data-i18n="courses.c4_title">未來面料與智慧穿戴</h3>
+                    <p class="text-gray-500 text-sm mb-2" data-i18n="courses.c4_desc">數位設計 • 5 週課程</p>
+                    <p class="font-serif italic text-fashion-black dark:text-fashion-gold">NT$ 7,800</p>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <a href="#" class="inline-block px-12 py-3 border border-fashion-black dark:border-white text-fashion-black dark:text-white uppercase tracking-widest text-sm hover:bg-fashion-black hover:text-white dark:hover:bg-white dark:hover:text-fashion-black transition-all" data-i18n="courses.view_all">View All Courses</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Story/About Section (Keep dark mode consistent or inverted?) Let's keep it dark/luxurious in both -->
+    <section id="about" class="py-24 bg-fashion-black dark:bg-black text-white relative overflow-hidden border-t border-gray-800">
+        <div class="absolute inset-0 opacity-20 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+                <div>
+                    <img src="https://images.unsplash.com/photo-1504198458649-3128b932f49e?q=80&w=1974&auto=format&fit=crop" alt="About Us" class="w-full shadow-2xl border border-gray-700 p-2">
+                </div>
+                <div>
+                    <h2 class="text-3xl md:text-5xl font-bold mb-8 serif-font text-white" data-i18n="about.title">培育下一代<br><span class="text-fashion-gold">時尚獨角獸</span></h2>
+                    <p class="text-gray-300 mb-6 leading-relaxed" data-i18n="about.p1">
+                        Fashion Startup Lab 成立於 2024 年，我們深信時尚不只是外表的裝飾，更是科技、文化與商業的交匯點。
+                    </p>
+                    <p class="text-gray-300 mb-8 leading-relaxed" data-i18n="about.p2">
+                        我們集結了來自巴黎、米蘭與台北的頂尖導師，提供從「靈感發想」到「市場落地」的完整加速計畫。這裡不只教你設計，更教你如何建立一個可持續獲利的時尚品牌。
+                    </p>
+                    <div class="grid grid-cols-2 gap-8 mb-8">
+                        <div>
+                            <h4 class="text-3xl font-bold text-fashion-gold serif-font">50+</h4>
+                            <p class="text-xs text-gray-400 uppercase tracking-widest" data-i18n="about.partners">合作企業</p>
+                        </div>
+                        <div>
+                            <h4 class="text-3xl font-bold text-fashion-gold serif-font">200+</h4>
+                            <p class="text-xs text-gray-400 uppercase tracking-widest" data-i18n="about.incubated">孵化品牌</p>
+                        </div>
+                    </div>
+                    <a href="#" class="text-white border-b border-white pb-1 hover:text-fashion-gold hover:border-fashion-gold transition-colors" data-i18n="about.read_more">閱讀我們的故事 &rarr;</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mentors Section -->
+    <section id="mentors" class="py-20 bg-fashion-light dark:bg-fashion-black transition-colors">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-end mb-12">
+                <div>
+                    <span class="text-gray-500 tracking-[0.2em] uppercase text-sm">Mentors</span>
+                    <h2 class="text-3xl font-bold mt-2 serif-font dark:text-white" data-i18n="mentors.title">業師陣容</h2>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Mentor 1 -->
+                <div class="bg-white dark:bg-fashion-darkcard p-6 shadow-sm hover:shadow-xl transition-all duration-300">
+                    <div class="w-24 h-24 rounded-full overflow-hidden mx-auto mb-4 border-2 border-fashion-gold">
+                        <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Mentor" class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="text-center text-xl font-bold mb-1 dark:text-white">Elena Chen</h3>
+                    <p class="text-center text-xs text-fashion-gold uppercase tracking-widest mb-4" data-i18n="mentors.m1_role">品牌策略總監</p>
+                    <p class="text-gray-600 dark:text-gray-400 text-sm text-center leading-relaxed" data-i18n="mentors.m1_desc">
+                        前 LVMH 集團行銷經理，擅長奢侈品品牌定位與國際市場拓展策略。
+                    </p>
+                </div>
+                <!-- Mentor 2 -->
+                <div class="bg-white dark:bg-fashion-darkcard p-6 shadow-sm hover:shadow-xl transition-all duration-300">
+                    <div class="w-24 h-24 rounded-full overflow-hidden mx-auto mb-4 border-2 border-fashion-gold">
+                        <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Mentor" class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="text-center text-xl font-bold mb-1 dark:text-white">David Wu</h3>
+                    <p class="text-center text-xs text-fashion-gold uppercase tracking-widest mb-4" data-i18n="mentors.m2_role">紡織科技專家</p>
+                    <p class="text-gray-600 dark:text-gray-400 text-sm text-center leading-relaxed" data-i18n="mentors.m2_desc">
+                        專注於機能性布料研發，曾協助多個運動品牌開發環保再生材質。
+                    </p>
+                </div>
+                <!-- Mentor 3 -->
+                <div class="bg-white dark:bg-fashion-darkcard p-6 shadow-sm hover:shadow-xl transition-all duration-300">
+                    <div class="w-24 h-24 rounded-full overflow-hidden mx-auto mb-4 border-2 border-fashion-gold">
+                        <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Mentor" class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="text-center text-xl font-bold mb-1 dark:text-white">Sarah Lin</h3>
+                    <p class="text-center text-xs text-fashion-gold uppercase tracking-widest mb-4" data-i18n="mentors.m3_role">永續供應鏈顧問</p>
+                    <p class="text-gray-600 dark:text-gray-400 text-sm text-center leading-relaxed" data-i18n="mentors.m3_desc">
+                        致力於供應鏈透明化，協助新創品牌建立符合道德標準的生產流程。
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="py-16 bg-white dark:bg-fashion-darkbg border-t border-gray-100 dark:border-gray-800 transition-colors">
+        <div class="max-w-4xl mx-auto px-4 text-center">
+            <i data-lucide="mail" class="w-8 h-8 mx-auto text-fashion-gold mb-4"></i>
+            <h2 class="text-2xl font-bold mb-2 serif-font dark:text-white" data-i18n="newsletter.title">訂閱時尚產業週報</h2>
+            <p class="text-gray-500 dark:text-gray-400 mb-8" data-i18n="newsletter.desc">每週一發送，掌握最新時尚科技與創業趨勢。</p>
+            <form class="flex flex-col sm:flex-row gap-4 max-w-md mx-auto">
+                <input type="email" id="email-input" placeholder="輸入您的 Email" class="flex-1 px-4 py-3 bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-black dark:text-white focus:outline-none focus:border-fashion-gold transition-colors">
+                <button type="button" class="px-8 py-3 bg-fashion-black text-white font-medium hover:bg-fashion-gold transition-colors dark:bg-fashion-gold dark:hover:bg-white dark:hover:text-fashion-black" data-i18n="newsletter.btn">
+                    訂閱
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-fashion-black dark:bg-black text-white pt-16 pb-8 border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+                <div class="col-span-1 md:col-span-1">
+                    <a href="#" class="text-2xl font-bold tracking-widest serif-font block mb-6">
+                        FASHION<span class="text-fashion-gold">.</span>LAB
+                    </a>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-6" data-i18n="footer.contact">
+                        台北市信義區松高路 1 號 15 樓<br>
+                        Tel: +886 2 2345 6789<br>
+                        Email: contact@fashionlab.tw
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white"><i data-lucide="facebook" class="w-5 h-5"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white"><i data-lucide="instagram" class="w-5 h-5"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white"><i data-lucide="linkedin" class="w-5 h-5"></i></a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-6" data-i18n="footer.explore">探索</h4>
+                    <ul class="space-y-3 text-sm text-gray-400">
+                        <li><a href="#" class="hover:text-fashion-gold" data-i18n="footer.latest">最新課程</a></li>
+                        <li><a href="#" class="hover:text-fashion-gold" data-i18n="footer.workshop">工作坊</a></li>
+                        <li><a href="#" class="hover:text-fashion-gold" data-i18n="footer.consult">業師諮詢</a></li>
+                        <li><a href="#" class="hover:text-fashion-gold" data-i18n="footer.corp">企業內訓</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-lg font-bold mb-6" data-i18n="footer.about">關於</h4>
+                    <ul class="space-y-3 text-sm text-gray-400">
+                        <li><a href="#" class="hover:text-fashion-gold" data-i18n="footer.story">品牌故事</a></li>
+                        <li><a href="#" class="hover:text-fashion-gold" data-i18n="footer.join">加入我們</a></li>
+                        <li><a href="#" class="hover:text-fashion-gold" data-i18n="footer.partner">合作夥伴</a></li>
+                        <li><a href="#" class="hover:text-fashion-gold" data-i18n="footer.faq">常見問題</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-lg font-bold mb-6" data-i18n="footer.member">會員</h4>
+                    <ul class="space-y-3 text-sm text-gray-400">
+                        <li><a href="#" class="hover:text-fashion-gold" data-i18n="footer.login">會員登入</a></li>
+                        <li><a href="#" class="hover:text-fashion-gold" data-i18n="footer.order">訂單查詢</a></li>
+                        <li><a href="#" class="hover:text-fashion-gold" data-i18n="footer.progress">學習進度</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center text-xs text-gray-500">
+                <p>&copy; 2024 Fashion Startup Lab. All rights reserved.</p>
+                <div class="flex space-x-6 mt-4 md:mt-0">
+                    <a href="#" class="hover:text-white" data-i18n="footer.privacy">隱私權政策</a>
+                    <a href="#" class="hover:text-white" data-i18n="footer.terms">服務條款</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // --- Translations Dictionary ---
+        const translations = {
+            zh: {
+                "nav.courses": "創新課程",
+                "nav.mentors": "業師陣容",
+                "nav.resources": "創業資源",
+                "nav.quiz": "創業屬性測驗",
+                "nav.about": "關於計畫",
+                "nav.login": "登入 / 註冊",
+                "hero.title": "駱駱教授重塑時尚產業的<br>商業DNA",
+                "hero.subtitle": "結合設計美學與商業邏輯，為你的時尚品牌注入創新科技與永續思維。",
+                "hero.cta_start": "開始探索",
+                "hero.cta_courses": "瀏覽課程",
+                "quiz.title": "測驗你的「時尚創業屬性」",
+                "quiz.desc": "在快速變化的時尚產業中，你是傾向於前衛的設計師、數據驅動的經營者，還是永續發展的推動者？透過我們簡單的互動測驗，找到最適合你的學習路徑。",
+                "quiz.q1": "Q1: 你認為時尚品牌的未來關鍵在於？",
+                "quiz.a1": "A. 虛擬時尚與 AI 技術應用",
+                "quiz.a2": "B. 環保材質與循環經濟",
+                "quiz.a3": "C. 品牌故事與社群營銷",
+                "quiz.stat": "學員創業成功率",
+                "quiz.check_courses": "查看推薦課程 \u2192",
+                "quiz.retry": "重測",
+                "courses.title": "精選創新課程",
+                "courses.filter_all": "全部",
+                "courses.filter_design": "數位設計",
+                "courses.filter_marketing": "品牌行銷",
+                "courses.filter_sustain": "永續時尚",
+                "courses.hot": "熱門",
+                "courses.eco": "永續",
+                "courses.view": "查看詳情",
+                "courses.c1_title": "CLO3D 虛擬打版實戰",
+                "courses.c1_desc": "數位設計 • 6 週課程",
+                "courses.c2_title": "循環經濟與零廢棄剪裁",
+                "courses.c2_desc": "永續時尚 • 4 週課程",
+                "courses.c3_title": "時尚電商與數據分析",
+                "courses.c3_desc": "品牌行銷 • 8 週課程",
+                "courses.c4_title": "未來面料與智慧穿戴",
+                "courses.c4_desc": "數位設計 • 5 週課程",
+                "courses.view_all": "View All Courses",
+                "about.title": "培育下一代<br><span class=\"text-fashion-gold\">時尚獨角獸</span>",
+                "about.p1": "Fashion Startup Lab 成立於 2024 年，我們深信時尚不只是外表的裝飾，更是科技、文化與商業的交匯點。",
+                "about.p2": "我們集結了來自巴黎、米蘭與台北的頂尖導師，提供從「靈感發想」到「市場落地」的完整加速計畫。這裡不只教你設計，更教你如何建立一個可持續獲利的時尚品牌。",
+                "about.partners": "合作企業",
+                "about.incubated": "孵化品牌",
+                "about.read_more": "閱讀我們的故事 \u2192",
+                "mentors.title": "業師陣容",
+                "mentors.m1_role": "品牌策略總監",
+                "mentors.m1_desc": "前 LVMH 集團行銷經理，擅長奢侈品品牌定位與國際市場拓展策略。",
+                "mentors.m2_role": "紡織科技專家",
+                "mentors.m2_desc": "專注於機能性布料研發，曾協助多個運動品牌開發環保再生材質。",
+                "mentors.m3_role": "永續供應鏈顧問",
+                "mentors.m3_desc": "致力於供應鏈透明化，協助新創品牌建立符合道德標準的生產流程。",
+                "newsletter.title": "訂閱時尚產業週報",
+                "newsletter.desc": "每週一發送，掌握最新時尚科技與創業趨勢。",
+                "newsletter.placeholder": "輸入您的 Email",
+                "newsletter.btn": "訂閱",
+                "footer.contact": "台北市信義區松高路 1 號 15 樓<br>Tel: +886 2 2345 6789<br>Email: contact@fashionlab.tw",
+                "footer.explore": "探索",
+                "footer.latest": "最新課程",
+                "footer.workshop": "工作坊",
+                "footer.consult": "業師諮詢",
+                "footer.corp": "企業內訓",
+                "footer.about": "關於",
+                "footer.story": "品牌故事",
+                "footer.join": "加入我們",
+                "footer.partner": "合作夥伴",
+                "footer.faq": "常見問題",
+                "footer.member": "會員",
+                "footer.login": "會員登入",
+                "footer.order": "訂單查詢",
+                "footer.progress": "學習進度",
+                "footer.privacy": "隱私權政策",
+                "footer.terms": "服務條款"
+            },
+            en: {
+                "nav.courses": "Courses",
+                "nav.mentors": "Mentors",
+                "nav.resources": "Resources",
+                "nav.quiz": "Startup Quiz",
+                "nav.about": "About Us",
+                "nav.login": "Login / Register",
+                "hero.title": "Professor Lo Reshaping the Business DNA of Fashion",
+                "hero.subtitle": "Combining design aesthetics with business logic to infuse your fashion brand with innovation and sustainability.",
+                "hero.cta_start": "Start Exploring",
+                "hero.cta_courses": "View Courses",
+                "quiz.title": "What's Your Fashion Startup DNA?",
+                "quiz.desc": "Are you an avant-garde designer, a data-driven entrepreneur, or a sustainability advocate? Take our interactive quiz to find your path.",
+                "quiz.q1": "Q1: What is the key to the future of fashion?",
+                "quiz.a1": "A. Virtual Fashion & AI Technology",
+                "quiz.a2": "B. Sustainable Materials & Circular Economy",
+                "quiz.a3": "C. Brand Storytelling & Community Marketing",
+                "quiz.stat": "Startup Success Rate",
+                "quiz.check_courses": "See Recommended Courses \u2192",
+                "quiz.retry": "Retry",
+                "courses.title": "Featured Innovation Courses",
+                "courses.filter_all": "All",
+                "courses.filter_design": "Digital Design",
+                "courses.filter_marketing": "Marketing",
+                "courses.filter_sustain": "Sustainability",
+                "courses.hot": "HOT",
+                "courses.eco": "ECO",
+                "courses.view": "View Details",
+                "courses.c1_title": "CLO3D Virtual Prototyping",
+                "courses.c1_desc": "Digital Design • 6 Weeks",
+                "courses.c2_title": "Circular Economy & Zero Waste",
+                "courses.c2_desc": "Sustainability • 4 Weeks",
+                "courses.c3_title": "Fashion E-Commerce & Data",
+                "courses.c3_desc": "Marketing • 8 Weeks",
+                "courses.c4_title": "Future Fabrics & Wearables",
+                "courses.c4_desc": "Digital Design • 5 Weeks",
+                "courses.view_all": "View All Courses",
+                "about.title": "Incubating the Next <br><span class=\"text-fashion-gold\">Fashion Unicorns</span>",
+                "about.p1": "Founded in 2024, Fashion Startup Lab believes fashion is not just decoration, but the intersection of technology, culture, and business.",
+                "about.p2": "We gather top mentors from Paris, Milan, and Taipei to provide a complete acceleration program. We teach you how to build a profitable, sustainable brand.",
+                "about.partners": "Partners",
+                "about.incubated": "Incubated Brands",
+                "about.read_more": "Read Our Story \u2192",
+                "mentors.title": "Our Mentors",
+                "mentors.m1_role": "Brand Strategy Director",
+                "mentors.m1_desc": "Former LVMH Marketing Manager, specializing in luxury brand positioning and global expansion.",
+                "mentors.m2_role": "Textile Tech Expert",
+                "mentors.m2_desc": "Focuses on functional fabrics, helped sports brands develop recycled materials.",
+                "mentors.m3_role": "Supply Chain Consultant",
+                "mentors.m3_desc": "Dedicated to supply chain transparency and ethical production processes.",
+                "newsletter.title": "Subscribe to Our Newsletter",
+                "newsletter.desc": "Weekly updates on fashion tech and startup trends.",
+                "newsletter.placeholder": "Enter your email",
+                "newsletter.btn": "Subscribe",
+                "footer.contact": "15F, No. 1, Songgao Rd., Xinyi Dist., Taipei City<br>Tel: +886 2 2345 6789<br>Email: contact@fashionlab.tw",
+                "footer.explore": "Explore",
+                "footer.latest": "Latest Courses",
+                "footer.workshop": "Workshops",
+                "footer.consult": "Mentorship",
+                "footer.corp": "Corporate Training",
+                "footer.about": "About",
+                "footer.story": "Brand Story",
+                "footer.join": "Careers",
+                "footer.partner": "Partners",
+                "footer.faq": "FAQ",
+                "footer.member": "Member",
+                "footer.login": "Login",
+                "footer.order": "Orders",
+                "footer.progress": "Learning Progress",
+                "footer.privacy": "Privacy Policy",
+                "footer.terms": "Terms of Service"
+            }
+        };
+
+        let currentLang = 'zh';
+
+        // --- Logic: Language Toggle ---
+        function toggleLanguage() {
+            currentLang = currentLang === 'zh' ? 'en' : 'zh';
+            updateContent();
+            
+            // Update button text
+            const btnText = currentLang === 'zh' ? 'EN' : '繁中';
+            document.getElementById('lang-toggle').textContent = btnText;
+            document.getElementById('mobile-lang-toggle').textContent = btnText;
+        }
+
+        function updateContent() {
+            const elements = document.querySelectorAll('[data-i18n]');
+            elements.forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[currentLang][key]) {
+                    // Use innerHTML to allow HTML tags like <br>
+                    el.innerHTML = translations[currentLang][key];
+                }
+            });
+            // Update placeholder
+            document.getElementById('email-input').placeholder = translations[currentLang]['newsletter.placeholder'];
+        }
+
+        // --- Logic: Theme Toggle ---
+        function toggleTheme() {
+            const html = document.documentElement;
+            if (html.classList.contains('dark')) {
+                html.classList.remove('dark');
+                localStorage.setItem('theme', 'light');
+            } else {
+                html.classList.add('dark');
+                localStorage.setItem('theme', 'dark');
+            }
+        }
+
+        // Initialize Theme on Load
+        if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+        } else {
+            document.documentElement.classList.remove('dark');
+        }
+
+        // --- Logic: Mobile Menu ---
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const closeMenuBtn = document.getElementById('close-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuOverlay = document.getElementById('menu-overlay');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        function toggleMenu() {
+            const isHidden = mobileMenu.classList.contains('-translate-x-full');
+            if (isHidden) {
+                mobileMenu.classList.remove('-translate-x-full');
+                menuOverlay.classList.remove('hidden');
+            } else {
+                mobileMenu.classList.add('-translate-x-full');
+                menuOverlay.classList.add('hidden');
+            }
+        }
+
+        mobileMenuBtn.addEventListener('click', toggleMenu);
+        closeMenuBtn.addEventListener('click', toggleMenu);
+        menuOverlay.addEventListener('click', toggleMenu);
+        mobileLinks.forEach(link => link.addEventListener('click', toggleMenu));
+
+        // --- Logic: Header Scroll ---
+        const header = document.getElementById('header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.classList.add('shadow-md');
+                header.classList.replace('h-20', 'h-16');
+            } else {
+                header.classList.remove('shadow-md');
+                header.classList.replace('h-16', 'h-20');
+            }
+        });
+
+        // --- Logic: Quiz ---
+        const quizResults = {
+            tech: {
+                zh: { title: '你是「科技創新者」', desc: '你對新科技充滿熱情，適合探索虛擬時尚、AI 設計輔助以及時尚電商數據分析的領域。' },
+                en: { title: 'You are a "Tech Innovator"', desc: 'Passionate about new tech. Explore Virtual Fashion, AI Design, and E-commerce Data.' }
+            },
+            sustain: {
+                zh: { title: '你是「永續推動者」', desc: '你關心環境與社會責任，適合深入研究循環材料、零廢棄打版以及綠色供應鏈管理。' },
+                en: { title: 'You are a "Sustainability Advocate"', desc: 'You care about the planet. Dive into Circular Materials, Zero Waste Patterning, and Green Supply Chain.' }
+            },
+            brand: {
+                zh: { title: '你是「品牌說書人」', desc: '你擅長情感連結與視覺傳達，適合專注於品牌行銷、社群經營以及時尚策展。' },
+                en: { title: 'You are a "Brand Storyteller"', desc: 'Master of emotion and visuals. Focus on Brand Marketing, Community Management, and Curation.' }
+            }
+        };
+
+        function handleQuizAnswer(type) {
+            document.getElementById('quiz-step-1').classList.add('hidden');
+            const resultDiv = document.getElementById('quiz-result');
+            resultDiv.classList.remove('hidden');
+            resultDiv.classList.add('animate-fade-in');
+            
+            // Store result type for language switching
+            resultDiv.setAttribute('data-result-type', type);
+            updateQuizResultText(type);
+        }
+
+        function updateQuizResultText(type) {
+            if(!type) return;
+            const content = quizResults[type][currentLang];
+            document.getElementById('result-title').textContent = content.title;
+            document.getElementById('result-desc').textContent = content.desc;
+        }
+
+        function resetQuiz() {
+            document.getElementById('quiz-result').classList.add('hidden');
+            document.getElementById('quiz-step-1').classList.remove('hidden');
+            document.getElementById('quiz-result').removeAttribute('data-result-type');
+        }
+        
+        // Hook into toggleLanguage to update quiz result if visible
+        const originalToggleLanguage = toggleLanguage;
+        toggleLanguage = function() {
+            originalToggleLanguage(); // Call standard translation
+            
+            // Handle dynamic quiz result if active
+            const resultDiv = document.getElementById('quiz-result');
+            if (!resultDiv.classList.contains('hidden')) {
+                const type = resultDiv.getAttribute('data-result-type');
+                updateQuizResultText(type);
+            }
+        }
+
+        // --- Logic: Course Filter ---
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const courseCards = document.querySelectorAll('.course-card');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => {
+                    b.classList.remove('active', 'border-b-2', 'border-black', 'dark:border-white', 'text-fashion-black', 'dark:text-white');
+                    b.classList.add('text-gray-400');
+                });
+                btn.classList.add('active', 'border-b-2', 'border-black', 'dark:border-white', 'text-fashion-black', 'dark:text-white');
+                btn.classList.remove('text-gray-400');
+
+                const filterValue = btn.getAttribute('data-filter');
+                courseCards.forEach(card => {
+                    if (filterValue === 'all' || card.getAttribute('data-category') === filterValue) {
+                        card.style.display = 'block';
+                        card.classList.add('animate-fade-in');
+                        setTimeout(() => card.classList.remove('animate-fade-in'), 500);
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+    </script>
+</body>
+</html>
